@@ -1,0 +1,476 @@
+/* Full page background image with overlay content */
+.hero-container {
+  background-image: url('images/post-2.jpg'); /* put your image in public folder */
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  position: relative;
+  color: black;
+  opacity: 0.9;
+}
+
+/* Make navbar transparent and position it over image */
+.navbar {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+
+}
+
+/* Centered content over image */
+.hero-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column; 
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+}.custom-btn {
+  position: relative;
+  overflow: hidden;
+  background-color: rgb(7, 111, 7);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+  cursor: pointer;
+  border-radius: 12px;
+  z-index: 1; /* Ensure this stays above background */
+}
+
+/* Animated background fill */
+.custom-btn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0%;
+  height: 100%;
+  background-color: rgb(5, 52, 5); /* Hover color */
+  z-index: 0;
+  transition: width 0.2s ease;
+}
+
+/* Expand background on hover */
+.custom-btn:hover::before {
+  width: 100%;
+}
+
+/* Keep text and icon above background */
+.custom-btn .btn-content {
+  position: relative;
+  z-index: 2; /* Increased to ensure visibility */
+  display: inline-flex;
+  align-items: center;
+  color: white; /* Make sure text stays white */
+}
+
+/* Arrow styling (rotated down by default) */
+.custom-btn .icon {
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform 0.4s ease;
+  transform: rotate(-60deg);
+  color: white; /* Ensure arrow stays white too */
+}
+
+/* On hover: rotate to horizontal */
+.custom-btn:hover .icon {
+  transform: rotate(0deg);
+}
+/* ************************************************* */
+.about-us-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 500px;
+  padding-left: 80px;
+}
+
+.about-us-vertical {
+writing-mode: sideways-lr;
+  /* transform: rotate(180deg); */
+  font-size: 70px;
+  font-weight: bold;
+  color: transparent;
+  -webkit-text-stroke: 1px #bbb; /* Light gray outline */
+  transition: all 0.3s ease;
+  cursor: pointer;
+  margin-right: 40px; /* spacing from image */
+  letter-spacing: 4px;
+  
+}
+
+.about-us-vertical:hover {
+  color: black;
+  -webkit-text-stroke: 1px black;
+}
+
+.about-us-image {
+  max-width: 350px;
+  height: auto;
+}
+/* **************about us section */
+.transform-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #2c2c2c; /* dark gray or black */
+}
+
+.transform-title span {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400;
+  color: #b5a373; /* soft golden color */
+
+}
+/* *********** More aboutUs*************** */
+.moreabout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background-color: #e97d10; /* default green */
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+/* about buuton start */
+.moreabout-btn {
+  position: relative;
+  overflow: hidden;
+  background-color: rgb(7, 111, 7);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+  cursor: pointer;
+  border-radius: 12px;
+  z-index: 1; /* Ensure this stays above background */
+}
+
+/* Animated background fill */
+.moreabout-btn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0%;
+  height: 100%;
+  background-color: rgb(5, 52, 5); /* Hover color */
+  z-index: 0;
+  transition: width 0.2s ease;
+}
+
+/* Expand background on hover */
+.moreabout-btn:hover::before {
+  width: 100%;
+}
+
+/* Keep text and icon above background */
+.moreabout-btn .btn-content {
+  position: relative;
+  z-index: 2; /* Increased to ensure visibility */
+  display: inline-flex;
+  align-items: center;
+  color: white; /* Make sure text stays white */
+}
+
+/* Arrow styling (rotated down by default) */
+.moreabout-btn .icon {
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform 0.4s ease;
+  transform: rotate(-60deg);
+  color: white; /* Ensure arrow stays white too */
+}
+
+/* On hover: rotate to horizontal */
+.moreabout-btn:hover .icon {
+  transform: rotate(0deg);
+}
+.meditation {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #2c2c2c; /* dark gray or black */
+}
+
+.meditation span {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400;
+  color: #b5a373; /* soft golden color */
+}
+/* view all servicess button */
+.view-services-btn {
+  /* position: relative; */
+  /* display: inline-flex; */
+  /* align-items: center; */
+  /* gap: 10px; */
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  margin-right: 200px;
+  border-radius: 8px;
+  color: white;
+  background: linear-gradient(to right, #FFA500 50%, #928f90 50%);
+  background-size: 200% 100%;
+  background-position: right bottom;
+  cursor: pointer;
+  transition: background-position 0.4s ease;
+  overflow: hidden;
+}
+
+/* Arrow styling */
+.view-services-btn .icon {
+  display: inline-block;
+  transform: rotate(-60deg);
+  transition: transform 0.4s ease;
+  font-size: 20px;
+}
+
+/* Hover Effects */
+.view-services-btn:hover {
+  background-position: left bottom;
+}
+
+.view-services-btn:hover .icon {
+  transform: rotate(0deg);
+}
+/* card section************************ */
+.service-card {
+  background-color: #f8f8f8;
+  border-radius: 20px;
+  padding: 30px 25px;
+  width: 260px;
+  height: 280px;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  transition: background-color 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  color: #222;
+}
+
+.service-card:hover {
+  background-color: #2e3b2c; /* Dark green */
+  color: white;
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.service-card .icon-circle {
+  background-color: #bda370;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.service-card:hover .icon-circle {
+  background-color: white;
+  color: #2e3b2c;
+  transform: rotate(45deg);
+}
+
+.service-card .title {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 0 0 12px;
+  transition: color 0.3s ease;
+}
+
+.service-card .description {
+  font-size: 14px;
+  color: #666;
+  transition: color 0.3s ease;
+}
+
+.service-card:hover .description {
+  color: #ddd;
+}
+.whatwedo {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #2c2c2c; /* dark gray or black */
+}
+
+.whatwe span {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400;
+  color: #b5a373; /* soft golden color */
+}
+
+
+
+ /* contact button  */
+.contactbutton{
+  /* position: relative; */
+  /* display: inline-flex; */
+  /* align-items: center; */
+  /* gap: 10px; */
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  margin-right: 200px;
+  border-radius: 8px;
+  color: white;
+  background: linear-gradient(to right, #928f90 50%, #FFA500 50%);
+  background-size: 200% 100%;
+  background-position: right bottom;
+  cursor: pointer;
+  transition: background-position 0.4s ease;
+  overflow: hidden;
+}
+
+/* Arrow styling */
+.contactbutton .icon {
+  display: inline-block;
+  transform: rotate(-60deg);
+  transition: transform 0.4s ease;
+  font-size: 20px;
+}
+
+/* Hover Effects */
+.contactbutton:hover {
+  background-position: left bottom;
+}
+
+.contactbutton:hover .icon {
+  transform: rotate(0deg);
+}
+.yogameditaion {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #2c2c2c; /* dark gray or black */
+}
+
+.yogameditaion span {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400;
+  color: #b5a373; /* soft golden color */
+}
+/* whychoos us section  */
+.hover-effect-container {
+  position: relative;
+  display: inline-block;
+}
+
+.hover-effect-container::after {
+  content: '';
+  position: absolute;
+  left: -50%;
+
+  background: rgba(255, 255, 255, 0.2); /* White transparent */
+  transform: skewX(-20deg) translateX(-100%);
+  transition: transform 0.5s ease-in-out;
+}
+
+.hover-effect-container:hover::after {
+  transform: skewX(-20deg) translateX(100%);
+}
+.head{
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #2c2c2c; /* dark gray or black */
+}
+
+.head span {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400;
+  color: #b5a373; /* soft golden color */
+
+}
+.marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.marquee-content {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 10s linear infinite;
+}
+
+.marquee-content h1 {
+  display: inline-block;
+  padding-right: 50px; /* space between messages */
+  font-size: 40px;
+   font-family: 'Marcellus', serif;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.hover-effect {
+  width: 500px;
+  height: 500px;
+  border-radius: 25px;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.hover-effect:hover {
+  transform: scale(1.05); /* zoom effect */
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3); /* soft shadow */
+}
+.star-rating {
+  font-size: 35px;
+  color: #b3a176; /* similar to your image color */
+  letter-spacing: 5px;
+}
+ .custom-card {
+  background-color: #1e1e1e; /* dark background */
+  border-radius: 20px;
+  min-height: 300px;
+}
+
+.custom-heading {
+  font-family: 'Marcellus', serif;
+  font-size: 28px;
+}
+
+.arrow-circle {
+  width: 45px;
+  height: 45px;
+  background-color: #b3a176;
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.arrow-circle:hover {
+  transform: scale(1.1);
+}

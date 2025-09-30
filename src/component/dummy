@@ -1,0 +1,225 @@
+// appp.jsx
+
+import { connected } from "process"
+
+// import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+// import './App.css';
+// // import Dropdown from './component/Dropdown';
+// import Getpost from './component/Getpost';
+// import Simpleform from './component/Simpleform';
+// // import Try from './component/Try';
+// // import Form1 from './component/Form1';
+// // import Form2 from './component/Form2';
+// // import Table from './component/Table';
+// // import Simpleform'./component/Simpleform';
+// const router=createBrowserRouter(
+//  [
+// {
+//   path:"/",
+//   element:<Getpost/>
+// },
+// {
+//   path:"/simpleform",
+//   element:<Simpleform/>
+// }
+//  ]
+  
+// );
+// function App() {
+//   return (
+// <div>
+// {/* <Dropdown/> */}
+// {/* <Try/> */}
+// {/* <Form1/> */}
+// {/* <Form2/> */}
+// {/* <Table/> */}
+
+// <RouterProvider router={router}/>
+// </div> 
+
+//   );
+// }
+
+// export default App;
+
+
+Simpleform.jsx
+
+// import React from 'react'
+// import { Button, Dropdown} from 'antd';
+// import { Link } from 'react-router-dom';
+
+// const Simpleform = () => {
+//   return (
+//     <>
+//     <div>
+//         <h1>Simpleform</h1>
+//  <div>
+//        <Link to="/simpleform">Go to Simple Form</Link>
+//      </div>
+//         <Dropdown placement="bottomLeft" arrow={{ pointAtCenter: true }}>
+//         <Button>bottomLeft</Button>
+//       </Dropdown>
+//     </div>
+//     </>
+//   )
+// }
+
+// export default Simpleform
+
+
+getpost connected
+
+
+// import React, { useState, useEffect } from 'react';
+// import { Form, Input, Button } from 'antd';
+// import axios from 'axios';
+// // const { Option } = Sele{}ct;
+// import { Link } from 'react-router-dom';
+// const Getpost = () => {
+//   const [username, setUsername] = useState('');
+//   const [password, setPassword] = useState('');
+//   const [userdata, setUserdata] = useState([]);
+
+
+// const savedata = async () => {
+//     if (!username.trim() || !password.trim()) {
+//       alert('Please fill in both username and password');
+//       return;
+//     }
+
+//     const numericPassword = Number(password);
+//     if (isNaN(numericPassword)) {
+//       alert('Password must be a number');
+//       return;
+//     }
+
+//     const dataToSave = { username, password: numericPassword };
+
+//     try {
+//       await axios.post('http://127.0.0.1:3003/getts', dataToSave, {
+//         headers: { 'Content-Type': 'application/json' },
+//       });
+//       alert('Data submitted successfully');
+//       setUsername('');
+//       setPassword('');
+//       fetchData();
+//     } catch (error) {
+//       console.error('Error during POST:', error.response?.data || error.message);
+//       alert('Something went wrong');
+//     }
+//   };
+
+//   const fetchData = () => {
+//     axios
+//       .get('http://127.0.0.1:3003/getts')
+//       .then((response) => {
+//         setUserdata(response.data);
+//         // setDropdownValues(response.data);
+//       })
+//       .catch((error) => console.error('Error fetching data:', error));
+//   };
+
+//   useEffect(() => {
+//     fetchData();
+//   }, []);
+
+//   const updatedata = async (id) => {
+//     if (!username.trim() || !password.trim()) {
+//       alert('Please fill in username and password before updating');
+//       return;
+//     }
+
+//     const numericPassword = Number(password);
+//     if (isNaN(numericPassword)) {
+//       alert('Password must be a number');
+//       return;
+//     }
+
+//     try {
+//       await axios.put(`http://127.0.0.1:3003/getts/${id}`, {
+//         username,
+//         password: numericPassword,
+//       });
+//       alert('User updated successfully');
+//       setUsername('');
+//       setPassword('');
+//       fetchData();
+//     } catch (error) {
+//       console.error('Error updating user:', error.response?.data || error.message);
+//       alert('Update failed');
+//     }
+//   };
+
+//   const deletedata = async (id) => {
+//     try {
+//       await axios.delete(`http://127.0.0.1:3003/getts/${id}`);
+//       alert('User deleted successfully');
+//       fetchData();
+//     } catch (error) {
+//       console.error('Error deleting user:', error.response?.data || error.message);
+//       alert('Delete failed');
+//     }
+//   };
+//   return (
+//     <>
+
+<div>
+      <Link to="/">Go to Simple Form</Link>
+    </div>
+      <div style={{ width: '500px', border: '1px solid black', margin: '50px auto', padding: '20px' }}>
+        <h2 style={{ textAlign: 'center' }}>Login Page</h2>
+        <Form layout="vertical">
+          <Form.Item label="Username" required>
+            <Input
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="Enter username"
+            />
+          </Form.Item>
+          <Form.Item label="Password (numbers only)" required>
+            <Input
+              type="number"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter numeric password"
+            />
+          </Form.Item>
+
+          <Form.Item>
+            <Button type="primary" onClick={savedata} style={{ width: '100%' }}>
+              Submit
+            </Button>
+          </Form.Item>
+        </Form>
+      </div>
+      <div style={{ margin: '50px auto', width: '80%' }}>
+        <table style={{ border: '1px solid black', width: '100%', borderCollapse: 'collapse' }}>
+          <thead>
+            <tr>
+              <th style={{ border: '1px solid black' }}>Username</th>
+              <th style={{ border: '1px solid black' }}>Password</th>
+              <th style={{ border: '1px solid black' }}>Actions</th>
+              <th style={{ border: '1px solid black' }}>Delete</th>
+            </tr>
+          </thead>
+          <tbody>
+            {userdata.map((data) => (
+              <tr key={data.id}>
+                <td style={{ border: '1px solid black' }}>{data.username}</td>
+                <td style={{ border: '1px solid black' }}>{data.password}</td>
+                <td style={{ border: '1px solid black' }}>
+                  <Button type="primary" onClick={() => updatedata(data.id)}>Update</Button>
+                </td>
+                <td style={{ border: '1px solid black' }}>
+                  <Button danger onClick={() => deletedata(data.id)}>Delete</Button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+};
+export default Getpost;

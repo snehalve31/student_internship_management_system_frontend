@@ -1,0 +1,106 @@
+// // App.js
+// import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+// import './App.css';
+// import Getpost from './component/Getpost';
+// import Simpleform from './component/Simpleform';
+// import Checkform from "./component/Checkform";
+// import './Chfo.css';
+
+import Allconform from "./component/Allconform";
+
+// const router = createBrowserRouter([
+//   {
+//     path: '/',
+//     element: <Getpost />
+//   },
+//   {
+//     path: '/simpleform',
+//     element: <Simpleform />
+//   }
+// ]);
+
+function App() {
+  return (
+    <>
+    <div>
+  {/* <Checkform/> */}
+  <Allconform/>
+    </div>
+   </>
+  );
+}
+
+export default App;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+// import './App.css';
+// // import Dropdown from './component/Dropdown';
+// import Getpost from './component/Getpost';
+// import Simpleform from './component/Simpleform';
+// // import Try from './component/Try';
+// // import Form1 from './component/Form1';
+// // import Form2 from './component/Form2';
+// // import Table from './component/Table';
+// // import Simpleform'./component/Simpleform';
+// const router=createBrowserRouter(
+//  [
+// {
+//   path:"/",
+//   element:<Getpost/>
+// },
+// {
+//   path:"/simpleform",
+//   element:<Simpleform/>
+// }
+//  ]
+  
+// );
+// function App() {
+//   return (
+// <div>
+// {/* <Dropdown/> */}
+// {/* <Try/> */}
+// {/* <Form1/> */}
+// {/* <Form2/> */}
+// {/* <Table/> */}
+
+// <RouterProvider router={router}/>
+// </div> 
+
+//   );
+// }
+
+// export default App;

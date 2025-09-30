@@ -1,0 +1,312 @@
+import {
+  Box,
+  Button,
+  Divider,
+  Paper,
+  Stack,
+  TextField,
+//   Typography,
+//   useMediaQuery,
+  Grid,
+//   Autocomplete,
+//   Modal,
+} from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { Container } from "react-bootstrap";
+import { Col, Row } from "antd";
+import SaveIcon from "@mui/icons-material/Save";
+import DescriptionIcon from "@mui/icons-material/Description";
+import axios from "axios";
+// import "../../FormComman.css";
+import toast from "react-hot-toast";
+import { useNavigate, useParams } from "react-router-dom";
+// import AlertIN from "../../../components/Alert-in/index";//sehal comment index
+// import { URL } from "../../../config";//sehal comment config
+import CircularProgress from "@mui/material/CircularProgress";
+import Autocomplete from '@mui/material/Autocomplete';
+
+
+const ParameterMasterFrom = () => {
+
+  const { parameterId } = useParams();
+    const [preview, setPreview] = useState();
+    const [file, setFile] = useState(null);
+
+//   const [showAlert, setShowAlert] = useState(false);
+//   const [showAlertUpdate, setShowAlertUpdate] = useState(false);
+//   const [showAlerterror, setShowAlerterror] = useState(false);   snehal comment alert
+//   const [showAlertfields, setShowAlertfields] = useState(false);
+const [formData, setFormData] = useState({
+    name: '',
+    selectedUser: '',
+  });
+const userOptions = [
+    { label: '/dashboard' },
+    { label: '/about' },
+    { label: '/content' },
+    { label: '/document' },
+    { label: '/information' },
+  ];
+  
+  const handleUserSelect = (event, value) => {
+    setFormData((prev) => ({
+      ...prev,
+      selectedUser: value ? value.label : '',
+    }));
+  };
+  const [regData, setRegData] = useState({
+    parameterName: "",
+    lastChanged: new Date().toISOString(),
+  });
+  const [isLoading, setLoading] = useState(false);
+  //console.log(parameterId);
+  const isEditing = !!parameterId;
+
+
+
+  //======================= || Data Fetch/Get Start || =================================
+  useEffect(() => {
+    if (isEditing) {
+      const fetchMember = async () => {
+        try {
+          const response = await axios.get(`${URL}/parametermasters/${parameterId}`);
+          const fetchedData = response.data;
+          //console.log(response);
+          setRegData({
+            ...fetchedData,
+          });
+        } catch (error) {
+          toast.error("Error fetching Member data.");
+         // console.error("Error fetching Member:", error);
+        }
+      };
+      fetchMember();
+    }
+  }, [isEditing, parameterId]);
+  //======================= || Data Fetch/Get END || =================================
+
+  //======================= || Data Post/Put Start || =================================
+  const handleSave = async () => {
+    try {
+      setLoading(true);
+      if (!regData.parameterName) {
+       // setShowAlertfields(true);
+         toast.error("Please fill out all required fields.");
+        setLoading(false);
+        return;
+      }
+
+      const updatedData = { ...regData, lastChanged: new Date().toISOString() };
+
+      if (isEditing) {
+        await axios.put(`${URL}/parametermasters/${parameterId}`, updatedData);
+        toast.success("Parameter updated successfully!");
+      } else {
+        await axios.post(`${URL}/parametermasters`, updatedData);
+        //setShowAlert(!showAlert);
+         toast.success("Saved successfully!");
+        
+      }
+
+      setRegData({
+        parameterName: "",
+       lastChanged: new Date().toISOString(),
+      
+      });
+
+      
+      setTimeout(() => {
+        setLoading(false); // Stop loading after 5 seconds
+      }, 2000);
+    } catch (error) {
+      // console.error(
+      //   "Error in handleSave:",
+      //   error.response ? error.response.data : error.message
+      // );
+      toast.error("Error saving parameter. Please try again.");
+      //setShowAlertfields(true);
+    }
+  };
+  //======================= || Data Post/Put End || =================================
+
+  //======================= || Input OnChange Start || =================================
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+
+    if (name === "reg_mob" && !/^\d*$/.test(value)) {
+      return;
+    }
+
+    setRegData({ ...regData, [name]: value });
+  };
+  //======================= || Input OnChange End || =================================
+
+  //======================= || navigate to Table Start || =================================
+  const navigate = useNavigate();
+  const handleDescription = () => {
+    navigate("/ParameterMasterTable");
+  };
+  //======================= || navigate to Table End || =================================
+const handleicon = (e) => {
+    const selectedFile = e.target.files[0];
+    if (selectedFile) {
+      setFile(selectedFile);
+      setPreview(URL.createObjectURL(selectedFile));
+    }
+  };
+    const handleUpload = async () => {
+    if (!formData.name || !formData.selectedUser) {
+      alert('Please fill all required fields');
+      return;
+    }
+  return (
+    <Container fluid className="mainpaper myForm mt-3 my-5">
+      <Paper
+        elevation={7}
+        style={{ padding: "12px 0", borderRadius: 12 }}
+        className="RegPaper"
+      >
+        {/* <Typography
+          variant={isSmallScreen ? "h6" : "h5"}
+          className="text-center fw-bold"
+        >
+          {isEditing ? "Unit Information Updation" : "Unit Information"}
+        </Typography> */}
+
+        {/* bg Blue in title */}
+        <Grid xs={20} sm={20} md={20} className="head-bg">
+          <h4 className="heading head">
+            {/* {isEditing ? "Unit Information " : "Unit Information"} */}
+            Parameter From
+          </h4>
+        </Grid>
+        
+        <Divider
+          sx={{ borderWidth: 1, borderColor: "black", margin: "10px 0" }}
+        />
+        <Box
+          component="form"
+          sx={{
+            "& .MuiTextField-root": { m: "0.1rem", width: "35ch" },
+            "& .MuiInputBase-root": { height: 45 },
+            "& .MuiFormLabel-root": {
+              color: "#003590",
+              fontWeight: "600",
+              fontSize: 19,
+              backgroundColor: "#fff",
+              paddingRight: 1,
+            },
+            "& .MuiTypography-root": {
+              fontSize: 12,
+            },
+            padding: 4,
+          }}
+          noValidate
+          autoComplete="off"
+        >
+          <Row gutter={[32, 32]} style={{marginBottom:'50px'}}>
+            <Col xl={12} md={12} sm={24} xs={24}>
+              <TextField
+                label="SubMenu Name"
+                required
+                InputLabelProps={{ shrink: true }}
+                style={{ width: "100%" }}
+                // placeholder="Enter Unit Name"
+                value={regData.parameterName}
+                onChange={handleInputChange}
+                name="parameterName"
+              />
+            </Col>
+               <Col xl={12} md={12} sm={24} xs={24}>
+            <input type="file" name="file" onChange={handleicon} />
+        {preview && (
+          <img
+            src={preview}
+            alt="Selected icon"
+            width="50px"
+            style={{ marginTop: '10px' }}
+          />
+        )}
+            </Col>
+          </Row>
+         <Row gutter={[32,32]}>
+          <Col xl={12} md={12} sm={24} xs={24}>
+               <Autocomplete
+                        // disablePortal
+                        options={userOptions}
+                        getOptionLabel={(option) => option.label}
+                        value={userOptions.find((u) => u.label === formData.selectedUser) || null}
+                        onChange={handleUserSelect}
+                        renderInput={(params) => (
+                          <TextField {...params} label="Select URL"  />
+                        )}
+                      />
+            </Col>
+         </Row>
+        </Box>
+        <Stack
+          direction="row"
+          spacing={2}
+          padding="14px 20px"
+          justifyContent="end"
+        >
+          <Button
+ onClick={handleUpload}
+            variant={isLoading ? "outlined" : "contained"}
+            size="medium"
+            startIcon={
+              isLoading ? (
+                <CircularProgress size={20} />
+              ) : (
+                <SaveIcon fontSize="small" />
+              )
+            }
+            onClickk={handleSave}
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <span style={{ color: "#1976d2" }}>
+               {isEditing ? "Updating..." : "Saving..."}
+                <span className="spinner"></span>
+              </span>
+            ) : (
+              isEditing ? "Update" : "submit"
+            )}
+          </Button>
+          <Button
+            variant="contained"
+            size="medium"
+            color="success"
+            startIcon={<DescriptionIcon fontSize="small" />}
+            onClick={handleDescription}
+          >
+            Details
+          </Button>
+        
+          {/* <AlertIN
+            show={showAlert}
+            message="Data saved successfully!"
+            icon="success"
+          />
+          <AlertIN
+            show={showAlertUpdate}
+            message="Updated Successfully!"
+            icon="success"
+          />
+          <AlertIN
+            show={showAlerterror}
+            message="Error saving registration data."
+            icon="error"
+          />
+          <AlertIN
+            show={showAlertfields}
+            message="Please fill out all required fields."
+            icon="error"
+          /> */}
+        </Stack>
+      </Paper>
+    </Container>
+  );
+};
+}
+export default ParameterMasterFrom;
